@@ -1,0 +1,109 @@
+/* === Thanh điều hướng chính === */
+.justify-content-center {
+    display: flex;
+    justify-content: space-evenly !important;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(0,232,93,1) 0%, rgba(0,200,80,1) 100%);
+    padding: 12px 0;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* === Nút bấm === */
+.btn {
+    min-width: 110px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 128, 0, 0.3);
+}
+
+/* === Mục menu chính === */
+.nav-item {
+    align-self: center;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 10px;
+    text-transform: capitalize;
+}
+
+/* === Dropdown menu === */
+.dropdown-menu {
+    font-size: 16px;
+    background: rgba(0,232,93,0.95);
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    padding: 8px 0;
+    transition: all 0.3s ease;
+}
+
+/* === Item trong dropdown === */
+.dropdown-item {
+    color: white;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background: rgba(240,154,17,1);
+    color: white;
+}
+
+/* === Liên kết nói chung === */
+a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover,
+.fa-cart-plus:hover {
+    color: rgba(240,154,17,1);
+}
+
+/* === Icon giỏ hàng === */
+.fa-cart-plus {
+    cursor: pointer;
+    font-size: 24px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.fa-cart-plus:hover {
+    transform: scale(1.1);
+}
+
+/* === Slide === */
+img.slide:not(:first-child) {
+    display: none;
+}
+
+.slide {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.5s ease-in-out;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .nav-item {
+        font-size: 18px;
+    }
+
+    .dropdown-menu {
+        font-size: 14px;
+    }
+
+    .slide {
+        height: 280px;
+        border-radius: 6px;
+    }
+}

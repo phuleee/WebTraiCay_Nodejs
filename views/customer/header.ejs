@@ -1,0 +1,76 @@
+<div class="container-fluid py-2" style="background: rgba(0,232,93,1);">
+    <ul class="nav justify-content-center align-items-center flex-wrap">
+
+        <!-- Logo -->
+        <li class="nav-item me-3">
+            <a href="/admin/login">
+                <img src="/logo-trai-cay-hinh-va-chu-8-1200x1200.jpg" alt="Logo" style="height: 60px; width: auto; border-radius: 6px;">
+            </a>
+        </li>
+
+        <!-- Form tìm kiếm -->
+        <li class="nav-item flex-grow-1 me-3">
+            <form class="d-flex w-100" method="post" action="/customer/san-pham/search">
+                <input class="form-control me-2" type="search" placeholder="Tìm kiếm ..." aria-label="Search" name="search">
+                <button class="btn btn-outline-light" type="submit">Tìm kiếm</button>
+            </form>
+        </li>
+
+        <!-- Trang chủ -->
+        <li class="nav-item me-2">
+            <a class="nav-link active text-white fw-bold" href="/customer/home">Trang chủ</a>
+        </li>
+
+        <!-- Dropdown Sản phẩm -->
+        <li class="nav-item dropdown me-2">
+            <a class="nav-link dropdown-toggle text-white fw-bold" href="#" id="navbarDropdownSp" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Sản phẩm
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownSp">
+                <% dataHeaderSp.forEach((data) => { %>
+                    <li><a class="dropdown-item" href="/customer/san-pham/loai-san-pham/<%= data.ID %>"><%= data.Ten %></a></li>
+                <% }) %>
+            </ul>
+        </li>
+
+        <!-- Dropdown Xuất xứ -->
+        <li class="nav-item dropdown me-2">
+            <a class="nav-link dropdown-toggle text-white fw-bold" href="#" id="navbarDropdownXx" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Xuất xứ
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownXx">
+                <% dataHeaderXx.forEach((data) => { %>
+                    <li><a class="dropdown-item" href="/customer/san-pham/xuat-xu/<%= data.ID %>"><%= data.XuatXu %></a></li>
+                <% }) %>
+            </ul>
+        </li>
+
+        <!-- Đăng nhập / Đăng ký hoặc Tài khoản -->
+        <% if(!sessionID) { %>
+            <li class="nav-item me-2">
+                <a class="btn btn-success text-white fw-bold" href="/customer/login">Đăng nhập</a>
+            </li>
+            <li class="nav-item me-2">
+                <a class="btn btn-danger text-white fw-bold" href="/customer/signup">Đăng ký</a>
+            </li>
+        <% } else { %>
+            <li class="nav-item dropdown me-2">
+                <button class="btn dropdown-toggle text-white fw-bold" id="navbarDropdownUser" data-bs-toggle="dropdown" aria-expanded="false" style="background: rgba(0,232,93,0.5); border: 0;">
+                    Tài khoản: <%= sessionID.TenTK %>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdownUser">
+                    <li><a class="dropdown-item" href="/customer/changePass">Đổi mật khẩu</a></li>
+                    <li><a class="dropdown-item" href="/customer/cart">Giỏ hàng</a></li>
+                    <li><a class="dropdown-item" href="/customer/don-hang">Đơn hàng hiện có</a></li>
+                    <li><a class="dropdown-item" href="/customer/don-hang/lich-su">Lịch sử đặt hàng</a></li>
+                    <li><a class="dropdown-item" href="/customer/login">Đăng xuất</a></li>
+                </ul>
+            </li>
+        <% } %>
+
+    </ul>
+
+    <!-- Script Bootstrap -->
+    <script src="/customer/js/popper.min.js"></script>
+    <script src="/customer/js/bootstrap.min.js"></script>
+</div>

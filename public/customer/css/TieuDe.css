@@ -1,0 +1,56 @@
+.Tieu_de {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #00E85D;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 17px;
+    color: #333;
+}
+
+/* Thanh màu chính bên trái */
+.Tieu_de div {
+    background: linear-gradient(90deg, #61B000, #00E85D);
+    color: #fff;
+    padding: 0 25px;
+    line-height: 40px;
+    min-width: 190px;
+    border-radius: 6px 0 0 6px;
+    position: relative;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Tam giác chỉ hướng */
+.Tieu_de div::before {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+    border-left: 20px solid #00E85D;
+}
+
+/* Hiệu ứng khi hover tiêu đề */
+.Tieu_de div:hover {
+    background: linear-gradient(90deg, #00E85D, #61B000);
+    transition: all 0.3s ease;
+}
+
+/* Dải gạch nhỏ phía dưới để nhấn mạnh tiêu đề */
+.Tieu_de::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    height: 2px;
+    width: 60%;
+    background: linear-gradient(90deg, #00E85D, #F09A11);
+    border-radius: 2px;
+}

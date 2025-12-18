@@ -1,0 +1,111 @@
+/* === Bố cục bảng đơn hàng === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+td, th {
+    vertical-align: middle;
+    font-size: 16px;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* === Tiêu đề đơn hàng === */
+h3 {
+    text-transform: uppercase;
+    margin: 30px 0 15px 2%;
+    font-size: 22px;
+    color: #2e7d32;
+    letter-spacing: 1px;
+}
+
+/* === Mỗi item trong đơn hàng === */
+.item_donhang {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    margin: 10px 0;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.item_donhang:hover {
+    background: #e8f5e9;
+    transform: translateY(-2px);
+}
+
+/* === Ô nhập / textarea === */
+.input_cart, textarea {
+    width: 100%;
+    background: #f8f9fa;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 15px;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+.input_cart:focus, textarea:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 4px rgba(46, 125, 50, 0.3);
+    outline: none;
+}
+
+textarea {
+    height: 120px;
+}
+
+/* === Nhấn mạnh lỗi hoặc cảnh báo === */
+span {
+    color: red;
+    margin-left: 5px;
+    font-weight: 500;
+}
+
+/* === Nút thao tác (nếu có) === */
+.btn-action {
+    background: green;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.btn-action:hover {
+    background: #0c8a0c;
+    transform: translateY(-1px);
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    td, th {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .item_donhang {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

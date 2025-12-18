@@ -1,0 +1,53 @@
+<div class="container" style="background: white;">
+    <div class="Tieu_de" style="margin-top: 10px;">
+        <div>
+            Đơn hàng hiện có
+        </div>
+    </div>
+
+    <% const statusLabel = (tr, name) => { if(name && String(name).trim()) return name; if(tr==1) return 'Chờ xác nhận'; if(tr==2) return 'Đã xác nhận - Đang giao'; if(tr==3) return 'Đã hủy'; if(tr==4) return 'Giao hàng thành công'; return name || ''; } %>
+
+    <h3>Thông tin đơn hàng</h3>
+    <table class="table table-striped">
+        <thead>
+            <td>STT</td>
+            <td>Tên người nhận</td>
+            <td>Địa chỉ</td>
+            <td>SĐT</td>
+            <td>Tổng tiền</td>
+            <td>Ngày mua</td>
+            <td>Ghi chú</td>
+            <td>Trạng thái</td>
+            <td colspan="2">Thao tác</td>
+        </thead>
+        <% if(!dataDonHang[0]) { %>
+            <tr>
+                <td colspan="9" style="text-align: center;">Chưa có đơn hàng !!!</td>
+            </tr>
+        <% } else { 
+            dem = 0;
+            dataDonHang.forEach((data) => { %>
+                <tr>
+                    <td><%= dem += 1 %></td>
+                    <td><%= data.TenKH %></td>
+                    <td><%= data.DiaChi %></td>
+                    <td><%= data.SDT %></td>
+                    <td><%= data.TongTien %> <sup>vnđ</sup></td>
+                    <td><%= data.NgayMua %></td>
+                    <td><%= data.GhiChu %></td>
+                    <td><%= statusLabel(data.TrangThai, data.TenTT) %></td>
+                    <td><a href="/customer/don-hang/chi-tiet/<%= data.ID %>" style="color: blue;">Chi tiết</a></td>
+                    <% if(data.TrangThai == 1) { %>
+                        <td><a href="/customer/don-hang/huy/<%= data.ID %>" style="color: blue;">Hủy đơn hàng</a></td>
+                    <% } else if(data.TrangThai == 2) { %>
+                        <td><a href="/customer/don-hang/nhan/<%= data.ID %>" style="color: blue;">Đã nhận hàng</a></td>
+                    <% } else { %>
+                        <td></td>
+                    <% } %>
+                </tr>
+            <% })
+        } %>
+            
+                
+    </table>
+</div>

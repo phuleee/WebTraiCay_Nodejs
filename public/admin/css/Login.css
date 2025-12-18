@@ -1,0 +1,112 @@
+/* === Tổng thể khung đăng nhập === */
+.register-photo {
+    background: #f1f7fc;
+    padding: 100px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* === Ảnh nền bên trái === */
+.register-photo .image-holder {
+    flex: 1;
+    background: url(../../hoa-qua-tuoi-ngon.png) center center / cover no-repeat;
+    border-top-left-radius: 16px;
+    border-bottom-left-radius: 16px;
+    min-height: 450px;
+}
+
+/* === Khung form bên phải === */
+.form-container {
+    display: flex;
+    max-width: 900px;
+    width: 90%;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* === Nội dung form === */
+.register-photo form {
+    flex: 1;
+    padding: 50px 60px;
+    color: #505e6c;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* === Tiêu đề === */
+.register-photo form h2 {
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #333;
+}
+
+/* === Ô nhập liệu === */
+.register-photo form .form-control {
+    background: #f8f9fa;
+    border: 1px solid #dfe7f1;
+    border-radius: 8px;
+    box-shadow: none;
+    height: 44px;
+    margin-bottom: 20px;
+    padding: 0 14px;
+    transition: all 0.3s ease;
+}
+
+.register-photo form .form-control:focus {
+    border-color: green;
+    box-shadow: 0 0 5px rgba(0, 128, 0, 0.2);
+}
+
+/* === Nút Đăng nhập === */
+.register-photo form .btn-success {
+    background: green;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(0, 128, 0, 0.2);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.register-photo form .btn-success:hover {
+    background: #0c8a0c;
+    transform: translateY(-2px);
+}
+
+/* === Link đăng ký === */
+.register-photo form .already {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: #6f7a85;
+    margin-top: 20px;
+    transition: color 0.3s ease;
+}
+
+.register-photo form .already:hover {
+    color: green;
+    text-decoration: underline;
+}
+
+/* === Responsive cho điện thoại === */
+@media (max-width: 991px) {
+    .form-container {
+        flex-direction: column;
+        box-shadow: none;
+    }
+
+    .register-photo .image-holder {
+        display: none;
+    }
+
+    .register-photo form {
+        padding: 40px 30px;
+    }
+}

@@ -1,0 +1,89 @@
+/* === Container chính === */
+.container {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* === Card sản phẩm / bài viết === */
+.card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    background: #fff;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 232, 93, 0.25);
+}
+
+.card-body {
+    text-align: left;
+    padding: 15px;
+}
+
+.card-text {
+    text-align: left;
+    color: #333;
+    font-size: 15px;
+}
+
+/* === Liên kết trong card === */
+a {
+    text-decoration: none;
+    color: #191919;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #F09A11; /* Cam */
+}
+
+/* === Phân trang === */
+.Phan_Trang {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 25px;
+    gap: 8px;
+}
+
+.Trang {
+    display: flex;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    gap: 8px;
+}
+
+.Trang > li {
+    padding: 8px 14px;
+    border: 1px solid rgba(0, 232, 93, 0.6);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #00E85D;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.Trang > li:hover {
+    color: white;
+    background-color: #00E85D;
+    border-color: #00E85D;
+}
+
+.Trang_1 {
+    color: white;
+    background-color: #00E85D;
+    border-color: #00E85D;
+}
+
+/* === Căn giữa cột === */
+.col {
+    text-align: center;
+}
